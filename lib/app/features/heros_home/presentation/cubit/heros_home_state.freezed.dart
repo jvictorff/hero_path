@@ -3,7 +3,7 @@
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
-part of 'hero_search_state.dart';
+part of 'heros_home_state.dart';
 
 // **************************************************************************
 // FreezedGenerator
@@ -12,7 +12,7 @@ part of 'hero_search_state.dart';
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
-mixin _$HeroSearchState {
+mixin _$HerosHomeState {
 
 
 
@@ -20,7 +20,7 @@ mixin _$HeroSearchState {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HeroSearchState);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HerosHomeState);
 }
 
 
@@ -29,20 +29,20 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'HeroSearchState()';
+  return 'HerosHomeState()';
 }
 
 
 }
 
 /// @nodoc
-class $HeroSearchStateCopyWith<$Res>  {
-$HeroSearchStateCopyWith(HeroSearchState _, $Res Function(HeroSearchState) __);
+class $HerosHomeStateCopyWith<$Res>  {
+$HerosHomeStateCopyWith(HerosHomeState _, $Res Function(HerosHomeState) __);
 }
 
 
-/// Adds pattern-matching-related methods to [HeroSearchState].
-extension HeroSearchStatePatterns on HeroSearchState {
+/// Adds pattern-matching-related methods to [HerosHomeState].
+extension HerosHomeStatePatterns on HerosHomeState {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -192,7 +192,7 @@ return error(_that.message);case _:
 /// @nodoc
 
 
-class _Initial implements HeroSearchState {
+class _Initial implements HerosHomeState {
   const _Initial();
   
 
@@ -212,7 +212,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'HeroSearchState.initial()';
+  return 'HerosHomeState.initial()';
 }
 
 
@@ -224,7 +224,7 @@ String toString() {
 /// @nodoc
 
 
-class _Loading implements HeroSearchState {
+class _Loading implements HerosHomeState {
   const _Loading();
   
 
@@ -244,7 +244,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'HeroSearchState.loading()';
+  return 'HerosHomeState.loading()';
 }
 
 
@@ -256,7 +256,7 @@ String toString() {
 /// @nodoc
 
 
-class _Loaded implements HeroSearchState {
+class _Loaded implements HerosHomeState {
   const _Loaded({required final  List<Hero> heroes}): _heroes = heroes;
   
 
@@ -268,7 +268,7 @@ class _Loaded implements HeroSearchState {
 }
 
 
-/// Create a copy of HeroSearchState
+/// Create a copy of HerosHomeState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
@@ -287,14 +287,14 @@ int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(
 
 @override
 String toString() {
-  return 'HeroSearchState.loaded(heroes: $heroes)';
+  return 'HerosHomeState.loaded(heroes: $heroes)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$LoadedCopyWith<$Res> implements $HeroSearchStateCopyWith<$Res> {
+abstract mixin class _$LoadedCopyWith<$Res> implements $HerosHomeStateCopyWith<$Res> {
   factory _$LoadedCopyWith(_Loaded value, $Res Function(_Loaded) _then) = __$LoadedCopyWithImpl;
 @useResult
 $Res call({
@@ -313,7 +313,7 @@ class __$LoadedCopyWithImpl<$Res>
   final _Loaded _self;
   final $Res Function(_Loaded) _then;
 
-/// Create a copy of HeroSearchState
+/// Create a copy of HerosHomeState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? heroes = null,}) {
   return _then(_Loaded(
@@ -328,13 +328,13 @@ as List<Hero>,
 /// @nodoc
 
 
-class _Error implements HeroSearchState {
+class _Error implements HerosHomeState {
   const _Error({required this.message});
   
 
  final  String message;
 
-/// Create a copy of HeroSearchState
+/// Create a copy of HerosHomeState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
@@ -353,14 +353,14 @@ int get hashCode => Object.hash(runtimeType,message);
 
 @override
 String toString() {
-  return 'HeroSearchState.error(message: $message)';
+  return 'HerosHomeState.error(message: $message)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$ErrorCopyWith<$Res> implements $HeroSearchStateCopyWith<$Res> {
+abstract mixin class _$ErrorCopyWith<$Res> implements $HerosHomeStateCopyWith<$Res> {
   factory _$ErrorCopyWith(_Error value, $Res Function(_Error) _then) = __$ErrorCopyWithImpl;
 @useResult
 $Res call({
@@ -379,7 +379,7 @@ class __$ErrorCopyWithImpl<$Res>
   final _Error _self;
   final $Res Function(_Error) _then;
 
-/// Create a copy of HeroSearchState
+/// Create a copy of HerosHomeState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
   return _then(_Error(

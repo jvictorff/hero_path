@@ -7,93 +7,48 @@ part of 'hero_model.dart';
 // **************************************************************************
 
 _Hero _$HeroFromJson(Map<String, dynamic> json) => _Hero(
-  id: json['id'] as String,
-  name: json['name'] as String,
-  powerstats: Powerstats.fromJson(json['powerstats'] as Map<String, dynamic>),
-  biography: Biography.fromJson(json['biography'] as Map<String, dynamic>),
-  appearance: Appearance.fromJson(json['appearance'] as Map<String, dynamic>),
-  work: Work.fromJson(json['work'] as Map<String, dynamic>),
-  connections: Connections.fromJson(
-    json['connections'] as Map<String, dynamic>,
-  ),
-  heroImage: HeroImage.fromJson(json['heroImage'] as Map<String, dynamic>),
+  id: (json['id'] as num?)?.toInt() ?? 0,
+  name: json['name'] as String? ?? '',
+  slug: json['slug'] as String? ?? '',
+  powerstats: json['powerstats'] == null
+      ? const Powerstats()
+      : Powerstats.fromJson(json['powerstats'] as Map<String, dynamic>),
+  appearance: json['appearance'] == null
+      ? const Appearance()
+      : Appearance.fromJson(json['appearance'] as Map<String, dynamic>),
+  biography: json['biography'] == null
+      ? const Biography()
+      : Biography.fromJson(json['biography'] as Map<String, dynamic>),
+  work: json['work'] == null
+      ? const Work()
+      : Work.fromJson(json['work'] as Map<String, dynamic>),
+  connections: json['connections'] == null
+      ? const Connections()
+      : Connections.fromJson(json['connections'] as Map<String, dynamic>),
+  images: json['images'] == null
+      ? const HeroImages()
+      : HeroImages.fromJson(json['images'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$HeroToJson(_Hero instance) => <String, dynamic>{
   'id': instance.id,
   'name': instance.name,
+  'slug': instance.slug,
   'powerstats': instance.powerstats,
-  'biography': instance.biography,
   'appearance': instance.appearance,
+  'biography': instance.biography,
   'work': instance.work,
   'connections': instance.connections,
-  'heroImage': instance.heroImage,
+  'images': instance.images,
 };
 
-_Appearance _$AppearanceFromJson(Map<String, dynamic> json) => _Appearance(
-  gender: json['gender'] as String,
-  race: json['race'] as String,
-  height: (json['height'] as List<dynamic>).map((e) => e as String).toList(),
-  weight: (json['weight'] as List<dynamic>).map((e) => e as String).toList(),
-  eyeColor: json['eye-color'] as String,
-  hairColor: json['hair-color'] as String,
-);
-
-Map<String, dynamic> _$AppearanceToJson(_Appearance instance) =>
-    <String, dynamic>{
-      'gender': instance.gender,
-      'race': instance.race,
-      'height': instance.height,
-      'weight': instance.weight,
-      'eye-color': instance.eyeColor,
-      'hair-color': instance.hairColor,
-    };
-
-_Biography _$BiographyFromJson(Map<String, dynamic> json) => _Biography(
-  fullName: json['full-name'] as String,
-  alterEgos: json['alter-egos'] as String,
-  aliases: (json['aliases'] as List<dynamic>).map((e) => e as String).toList(),
-  placeOfBirth: json['place-of-birth'] as String,
-  firstAppearance: json['first-appearance'] as String,
-  publisher: json['publisher'] as String,
-  alignment: json['alignment'] as String,
-);
-
-Map<String, dynamic> _$BiographyToJson(_Biography instance) =>
-    <String, dynamic>{
-      'full-name': instance.fullName,
-      'alter-egos': instance.alterEgos,
-      'aliases': instance.aliases,
-      'place-of-birth': instance.placeOfBirth,
-      'first-appearance': instance.firstAppearance,
-      'publisher': instance.publisher,
-      'alignment': instance.alignment,
-    };
-
-_Connections _$ConnectionsFromJson(Map<String, dynamic> json) => _Connections(
-  groupAffiliation: json['group-affiliation'] as String,
-  relatives: json['relatives'] as String,
-);
-
-Map<String, dynamic> _$ConnectionsToJson(_Connections instance) =>
-    <String, dynamic>{
-      'group-affiliation': instance.groupAffiliation,
-      'relatives': instance.relatives,
-    };
-
-_HeroImage _$HeroImageFromJson(Map<String, dynamic> json) =>
-    _HeroImage(url: json['url'] as String);
-
-Map<String, dynamic> _$HeroImageToJson(_HeroImage instance) =>
-    <String, dynamic>{'url': instance.url};
-
 _Powerstats _$PowerstatsFromJson(Map<String, dynamic> json) => _Powerstats(
-  intelligence: json['intelligence'] as String,
-  strength: json['strength'] as String,
-  speed: json['speed'] as String,
-  durability: json['durability'] as String,
-  power: json['power'] as String,
-  combat: json['combat'] as String,
+  intelligence: (json['intelligence'] as num?)?.toInt() ?? 0,
+  strength: (json['strength'] as num?)?.toInt() ?? 0,
+  speed: (json['speed'] as num?)?.toInt() ?? 0,
+  durability: (json['durability'] as num?)?.toInt() ?? 0,
+  power: (json['power'] as num?)?.toInt() ?? 0,
+  combat: (json['combat'] as num?)?.toInt() ?? 0,
 );
 
 Map<String, dynamic> _$PowerstatsToJson(_Powerstats instance) =>
@@ -106,12 +61,78 @@ Map<String, dynamic> _$PowerstatsToJson(_Powerstats instance) =>
       'combat': instance.combat,
     };
 
+_Appearance _$AppearanceFromJson(Map<String, dynamic> json) => _Appearance(
+  gender: json['gender'] as String? ?? '',
+  race: json['race'] as String? ?? '',
+  height: json['height'] as List<dynamic>? ?? const [],
+  weight: json['weight'] as List<dynamic>? ?? const [],
+  eyeColor: json['eyeColor'] as String? ?? '',
+  hairColor: json['hairColor'] as String? ?? '',
+);
+
+Map<String, dynamic> _$AppearanceToJson(_Appearance instance) =>
+    <String, dynamic>{
+      'gender': instance.gender,
+      'race': instance.race,
+      'height': instance.height,
+      'weight': instance.weight,
+      'eyeColor': instance.eyeColor,
+      'hairColor': instance.hairColor,
+    };
+
+_Biography _$BiographyFromJson(Map<String, dynamic> json) => _Biography(
+  fullName: json['fullName'] as String? ?? '',
+  alterEgos: json['alterEgos'] as String? ?? '',
+  aliases: json['aliases'] as List<dynamic>? ?? const [],
+  placeOfBirth: json['placeOfBirth'] as String? ?? '',
+  firstAppearance: json['firstAppearance'] as String? ?? '',
+  publisher: json['publisher'] as String? ?? '',
+  alignment: json['alignment'] as String? ?? '',
+);
+
+Map<String, dynamic> _$BiographyToJson(_Biography instance) =>
+    <String, dynamic>{
+      'fullName': instance.fullName,
+      'alterEgos': instance.alterEgos,
+      'aliases': instance.aliases,
+      'placeOfBirth': instance.placeOfBirth,
+      'firstAppearance': instance.firstAppearance,
+      'publisher': instance.publisher,
+      'alignment': instance.alignment,
+    };
+
 _Work _$WorkFromJson(Map<String, dynamic> json) => _Work(
-  occupation: json['occupation'] as String,
-  base: json['base'] as String,
+  occupation: json['occupation'] as String? ?? '',
+  base: json['base'] as String? ?? '',
 );
 
 Map<String, dynamic> _$WorkToJson(_Work instance) => <String, dynamic>{
   'occupation': instance.occupation,
   'base': instance.base,
 };
+
+_Connections _$ConnectionsFromJson(Map<String, dynamic> json) => _Connections(
+  groupAffiliation: json['groupAffiliation'] as String? ?? '',
+  relatives: json['relatives'] as String? ?? '',
+);
+
+Map<String, dynamic> _$ConnectionsToJson(_Connections instance) =>
+    <String, dynamic>{
+      'groupAffiliation': instance.groupAffiliation,
+      'relatives': instance.relatives,
+    };
+
+_HeroImages _$HeroImagesFromJson(Map<String, dynamic> json) => _HeroImages(
+  xs: json['xs'] as String? ?? '',
+  sm: json['sm'] as String? ?? '',
+  md: json['md'] as String? ?? '',
+  lg: json['lg'] as String? ?? '',
+);
+
+Map<String, dynamic> _$HeroImagesToJson(_HeroImages instance) =>
+    <String, dynamic>{
+      'xs': instance.xs,
+      'sm': instance.sm,
+      'md': instance.md,
+      'lg': instance.lg,
+    };

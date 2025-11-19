@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:hero_path/app/features/hero_search/presentation/pages/search_page.dart';
+
+import 'app/features/heros_home/presentation/pages/heros_home_page.dart';
+
 
 void main() {
   runApp(const MyApp());
@@ -16,7 +18,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const SearchPage(),
+      home: const HerosHomePage(),
     );
   }
 }
