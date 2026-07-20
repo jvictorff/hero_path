@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
+import 'app/core/di/service_locator.dart';
 import 'app/features/heros_home/presentation/pages/heros_home_page.dart';
 
 
 void main() {
+  setupServiceLocator();
   runApp(const MyApp());
 }
 

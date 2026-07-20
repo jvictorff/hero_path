@@ -1,13 +1,10 @@
 
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-// Importa os Contratos/Implementações:
-import '../../data/repositories/hero_repository_impl.dart';
+import '../../../../core/di/service_locator.dart';
 
 // Importa o Cubit e o State:
-import '../../domain/repositories/i_hero_repository.dart';
 import '../cubit/heros_home_cubit.dart';
 import '../cubit/heros_home_state.dart';
 import '../widgets/hero_list_widget.dart';
@@ -22,10 +19,8 @@ class HerosHomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Dio dio = Dio(); 
-    final IHeroRepository repository = HeroRepositoryImpl(dio);
     return BlocProvider(
-      create: (context) => HerosHomeCubit(repository),
+      create: (context) => sl<HerosHomeCubit>(), // <-- É SÓ ISSO!
       child: const HerosHomeSearchView(),
     );
   }

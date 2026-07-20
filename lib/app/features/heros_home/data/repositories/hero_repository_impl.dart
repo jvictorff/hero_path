@@ -1,35 +1,32 @@
-// lib/app/features/hero_search/data/repositories/hero_repository_impl.dart
+// lib/features/heroes_home/data/repositories/hero_repository_impl.dart
 
-import 'package:dio/dio.dart';
-import 'package:hero_path/app/core/domain/entities/hero_model.dart';
+// Importe as coisas novas
+import '../../../../core/error/exceptions.dart';
+import '../datasources/hero_remote_data_source.dart'; // O DataSource que acabamos de criar
 
+import '../../../../core/domain/entities/hero_model.dart';
 import '../../domain/repositories/i_hero_repository.dart';
 
 class HeroRepositoryImpl implements IHeroRepository {
-  // 💡 Recebe o cliente HTTP (Dio) por injeção de dependência.
+  // 1. ADEUS, DIO! OLÁ, DATASOURCE!
+  // A dependência agora é do nosso contrato de DataSource.
+  final IHeroRemoteDataSource remoteDataSource;
 
-  final Dio _dio;
-  
-  HeroRepositoryImpl(this._dio);
+  HeroRepositoryImpl({required this.remoteDataSource});
 
   @override
   Future<List<Hero>> getAllHeros() async {
-    final String url = 'https://akabab.github.io/superhero-api/api/all.json';
-
+    // 2. A RESPONSABILIDADE AGORA É SÓ DELEGAR E TRATAR ERROS
     try {
-      final response = await _dio.get(url);
-
-      if (response.statusCode == 200 && response.data is List) {
-        final List<dynamic> results = response.data;
-        return results.map((json) => Hero.fromJson(json)).toList();
-      }
-
-      return [];
-
-    } on DioException catch (e) {
-      throw Exception('Erro de conexão ou API: ${e.message}');
+      // Ele não sabe como os heróis são buscados. Ele só pede!
+      return await remoteDataSource.getAllHeros();
+    } on ServerException catch (e) {
+      // Aqui você pode converter a exceção da camada de dados
+      // em um "Failure" para a camada de UI (usando Either, por exemplo).
+      // Por enquanto, vamos só relançar uma exceção mais genérica.
+      throw Exception('Falha ao buscar heróis: ${e.message}');
     } catch (e) {
-      throw Exception('Falha desconhecida ao buscar heróis: $e');
+      throw Exception('Ocorreu um erro inesperado.');
     }
   }
 }

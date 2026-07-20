@@ -1,18 +1,20 @@
+// lib/features/heroes_home/presentation/cubit/heros_home_cubit.dart
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/domain/entities/hero_model.dart';
-import '../../domain/repositories/i_hero_repository.dart';
+import '../../domain/usecases/get_all_heroes_usecase.dart'; // <-- OLÁ USE CASE!
 import 'heros_home_state.dart';
 
 
 class HerosHomeCubit extends Cubit<HerosHomeState> {
+  // A dependência agora é do Use Case
+  final GetAllHeroesUseCase _getAllHeroesUseCase;
 
-  final IHeroRepository _repository;
-  // 💡 NOVO: Armazenar a lista completa carregada da API
   List<Hero> _allHeros = [];
 
-  HerosHomeCubit(this._repository)
+  // O construtor recebe o Use Case
+  HerosHomeCubit(this._getAllHeroesUseCase)
       : super(const HerosHomeState.initial()) {
     getAll();
   }
@@ -20,12 +22,11 @@ class HerosHomeCubit extends Cubit<HerosHomeState> {
   Future<void> getAll() async {
     emit(const HerosHomeState.loading());
     try {
-      final heroes = await _repository.getAllHeros();
+      // A chamada agora é para o Use Case!
+      // Note como a gente pode chamar `_getAllHeroesUseCase()` como uma função.
+      final heroes = await _getAllHeroesUseCase();
 
-      // 🟢 1. Armazena a lista completa na variável privada
       _allHeros = heroes;
-
-      // 2. Emite a lista completa (ou exibe uma mensagem se vazia)
       emit(HerosHomeState.loaded(heroes: heroes));
 
     } catch (e) {
