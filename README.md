@@ -2,7 +2,7 @@
 
 App Flutter que lista super-heróis e permite buscá-los por nome, consumindo a [Superhero API](https://akabab.github.io/superhero-api/).
 
-> **Aviso:** este é um projeto de estudo, **não é um produto** e **não está mais sendo mantido**. Segui para outros estudos (Kotlin/Android), então espere que dependências e versões de Gradle/AGP/Kotlin fiquem desatualizadas.
+> **Aviso:** este é um projeto de estudo, **não é um produto** e **não está mais sendo mantido**. Segui com outros estudos, então espere que dependências e versões de Gradle/AGP/Kotlin fiquem desatualizadas.
 
 ## Propósito: um exercício de Clean Architecture
 
